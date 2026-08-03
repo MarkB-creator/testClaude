@@ -2,44 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Editorial-terminal design tokens.
+   Accent slots keep their historical names (1=primary amber, 2=steel,
+   3=sage) so existing accent-violet / accent-indigo / accent-cyan
+   utilities recolor globally without touching every component. */
 :root {
   color-scheme: dark;
+  --accent-1: 224 164 74; /* warm amber  #E0A44A */
+  --accent-2: 148 163 184; /* steel       #94A3B8 */
+  --accent-3: 127 182 133; /* sage        #7FB685 */
 }
 
 html,
 body {
-  background: #030712;
-  color: #e5e7eb;
+  background: #0b0e13;
+  color: #d9dee7;
 }
 
 body {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2 {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+
+/* Barely-there texture instead of the old dotted grid. */
 .dot-grid {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(224 164 74 / 0.05), transparent),
+    radial-gradient(circle, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
 }
 
+/* Solid panel — no glassmorphism blur. */
 .glass {
-  background: rgba(17, 24, 39, 0.55);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #11151d;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 8px 24px rgb(0 0 0 / 0.35);
 }
 
+/* Understated header band: deep ink gradient with an amber hairline. */
 .aurora-header {
-  background: linear-gradient(
-    120deg,
-    var(--accent-violet, #7c3aed),
-    var(--accent-indigo, #6366f1),
-    var(--accent-cyan, #06b6d4),
-    var(--accent-violet, #7c3aed)
-  );
-  background-size: 300% 300%;
+  background: linear-gradient(135deg, #171c27, #10141c);
+  background-size: 200% 200%;
+  border-bottom: 1px solid rgb(224 164 74 / 0.35);
 }
 
+/* Former neon glow — now quiet elevation with an amber keyline. */
 .neon-glow {
-  box-shadow: 0 0 24px -4px var(--accent-violet, #7c3aed);
+  box-shadow:
+    0 10px 30px -12px rgb(0 0 0 / 0.6),
+    0 0 0 1px rgb(224 164 74 / 0.3);
 }
 
 ::-webkit-scrollbar {
@@ -47,19 +68,29 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgb(255 255 255 / 0.15);
   border-radius: 9999px;
 }
 
 .input {
   width: 100%;
   border-radius: 0.5rem;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d1118;
+  border: 1px solid rgb(255 255 255 / 0.08);
   padding: 0.5rem 0.75rem;
-  color: #e5e7eb;
+  color: #d9dee7;
   outline: none;
+  transition: border-color 150ms ease;
 }
 .input:focus {
-  border-color: var(--accent-violet, #7c3aed);
+  border-color: rgb(224 164 74 / 0.6);
+}
+
+/* Small-caps mono label, used for card titles and data captions. */
+.terminal-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #8b93a3;
 }

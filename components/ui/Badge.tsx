@@ -5,8 +5,8 @@ const colorMap: Record<string, string> = {
   amber: "bg-amber-500/15 text-amber-300 border-amber-500/30",
   green: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
   gray: "bg-white/5 text-gray-400 border-white/10",
-  violet: "bg-accent-violet/15 text-violet-300 border-accent-violet/30",
-  cyan: "bg-accent-cyan/15 text-cyan-300 border-accent-cyan/30",
+  violet: "bg-accent-violet/15 text-accent-violet border-accent-violet/30",
+  cyan: "bg-accent-cyan/15 text-accent-cyan border-accent-cyan/30",
 };
 
 export function Badge({

@@ -61,7 +61,7 @@ export default function FloatingChat() {
                 key={i}
                 className={`rounded-xl px-3 py-2 max-w-[85%] whitespace-pre-wrap ${
                   m.role === "user"
-                    ? "ml-auto bg-accent-violet/30 text-white"
+                    ? "ml-auto bg-accent-violet/20 text-gray-100"
                     : "bg-white/5 text-gray-200"
                 }`}
               >
@@ -81,7 +81,7 @@ export default function FloatingChat() {
             <button
               onClick={send}
               disabled={loading}
-              className="rounded-lg bg-accent-violet/80 hover:bg-accent-violet px-3 py-2 text-sm"
+              className="rounded-lg bg-accent-violet hover:brightness-110 px-3 py-2 text-sm text-[#10131A] font-medium"
             >
               Send
             </button>

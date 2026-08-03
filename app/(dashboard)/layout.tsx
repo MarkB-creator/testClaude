@@ -105,16 +105,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <ToastProvider>
-      <div
-        style={
-          {
-            "--accent-violet": org.accent_violet,
-            "--accent-indigo": org.accent_indigo,
-            "--accent-cyan": org.accent_cyan,
-          } as React.CSSProperties
-        }
-        className="min-h-screen"
-      >
+      {/* Org accent overrides are intentionally not applied while the new
+          fixed editorial palette is being trialed; remap them to the
+          --accent-* RGB slots if per-club theming returns. */}
+      <div className="min-h-screen">
         <SideNav
           name={profile?.name ?? null}
           isAdmin={!!profile?.is_admin}

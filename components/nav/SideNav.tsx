@@ -49,7 +49,7 @@ export default function SideNav({
             className={cn(
               "px-3 py-1.5 rounded-lg text-sm transition",
               pathname?.startsWith(tab.href)
-                ? "bg-accent-violet/20 text-white"
+                ? "bg-white/5 text-accent-violet"
                 : "text-gray-400 hover:text-gray-200 hover:bg-white/5"
             )}
           >
@@ -62,7 +62,7 @@ export default function SideNav({
             className={cn(
               "px-3 py-1.5 rounded-lg text-sm transition",
               pathname?.startsWith("/admin")
-                ? "bg-accent-cyan/20 text-white"
+                ? "bg-white/5 text-accent-cyan"
                 : "text-gray-400 hover:text-gray-200 hover:bg-white/5"
             )}
           >

@@ -5,15 +5,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: "#030712",
+        base: "#0B0E13",
+        surface: "#11151D",
         accent: {
-          violet: "var(--accent-violet, #7c3aed)",
-          indigo: "var(--accent-indigo, #6366f1)",
-          cyan: "var(--accent-cyan, #06b6d4)",
+          violet: "rgb(var(--accent-1) / <alpha-value>)",
+          indigo: "rgb(var(--accent-2) / <alpha-value>)",
+          cyan: "rgb(var(--accent-3) / <alpha-value>)",
         },
       },
       fontFamily: {
-        grotesk: ["var(--font-space-grotesk)", "sans-serif"],
+        sans: ["var(--font-sans)", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "monospace"],
+        grotesk: ["var(--font-sans)", "sans-serif"],
       },
       backdropBlur: {
         xs: "2px",
