@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #030712;
+  color: #e5e7eb;
+}
+
+body {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.glass {
+  background: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aurora-header {
+  background: linear-gradient(
+    120deg,
+    var(--accent-violet, #7c3aed),
+    var(--accent-indigo, #6366f1),
+    var(--accent-cyan, #06b6d4),
+    var(--accent-violet, #7c3aed)
+  );
+  background-size: 300% 300%;
+}
+
+.neon-glow {
+  box-shadow: 0 0 24px -4px var(--accent-violet, #7c3aed);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 0.75rem;
+  color: #e5e7eb;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--accent-violet, #7c3aed);
+}
