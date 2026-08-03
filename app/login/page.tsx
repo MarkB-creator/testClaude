@@ -3,7 +3,11 @@ import LoginForm from "@/components/auth/LoginForm";
 
 export default async function LoginPage() {
   const supabase = await createClient();
-  const { data: org } = await supabase.from("org_profile").select("*").eq("id", 1).maybeSingle();
+  const { data: org, error: orgError } = await supabase
+    .from("org_profile")
+    .select("*")
+    .eq("id", 1)
+    .maybeSingle();
 
   return (
     <main className="min-h-screen flex items-center justify-center px-4">
@@ -18,6 +22,16 @@ export default async function LoginPage() {
           </p>
         </div>
         <LoginForm schoolDomain={org?.school_email_domain ?? ""} isConfigured={org?.is_configured ?? false} />
+        {orgError && (
+          <p className="mt-4 text-xs text-red-400 break-all">
+            DEBUG: {orgError.message} (code: {orgError.code})
+          </p>
+        )}
+        {!orgError && (
+          <p className="mt-4 text-xs text-gray-500 break-all">
+            DEBUG: org={org === null ? "null" : org === undefined ? "undefined" : JSON.stringify(org)}
+          </p>
+        )}
       </div>
     </main>
   );
